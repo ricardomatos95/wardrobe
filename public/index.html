@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wardrobe</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Wardrobe</h1>
+  <div class="engines">
+    <label>Stylist <select id="brain"></select></label>
+    <label>Try-on <select id="tryon"></select></label>
+    <button class="ghost" id="logsBtn" title="What the app and the AI tools did, with errors">Logs</button>
+    <button class="ghost" id="settingsBtn" title="Settings">⚙</button>
+  </div>
+</header>
+
+<main>
+  <!-- LEFT: clothes -->
+  <section id="left">
+    <div class="adder">
+      <div class="dest" id="dest" role="radiogroup" aria-label="Add new items to">
+        <span>Add to</span>
+        <button type="button" role="radio" data-dest="owned">My wardrobe <small>I own it</small></button>
+        <button type="button" role="radio" data-dest="wish">Considering <small>thinking about it</small></button>
+      </div>
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Add clothing images: click to choose, drop, or paste">
+        <input id="addFile" type="file" accept="image/*" multiple hidden>
+        <div class="drop-icon">⤓</div>
+        <div><strong>Drop images here</strong>, <u>click to choose</u>, or <a href="#" id="pasteItem">paste</a> (⌘V)</div>
+        <div class="drop-to" id="dropTo"></div>
+      </div>
+      <form id="addForm" class="addbar">
+        <input id="addUrl" type="url" placeholder="…or paste a link to a shop page" required>
+        <button id="addBtn" class="primary">Add link</button>
+      </form>
+    </div>
+    <div id="msg" class="msg" hidden></div>
+    <form id="linkAsk" class="linkask" hidden>
+      <img id="linkAskImg" alt="">
+      <div class="linkask-body">
+        <label for="linkAskUrl"><strong>Where can you buy it?</strong> Paste the shop page link (optional)</label>
+        <div class="row2"><input id="linkAskUrl" type="url" placeholder="https://shop.example/product…" required>
+          <button class="primary">Save link</button><button type="button" class="ghost" id="linkAskSkip">Skip</button></div>
+      </div>
+    </form>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="wardrobe" class="on">Wardrobe <span id="cWardrobe"></span></button>
+      <button data-tab="suggest">Outfit ideas</button>
+      <button data-tab="wishlist">Considering <span id="cWish"></span></button>
+      <button data-tab="saved">Saved</button>
+    </nav>
+
+    <div id="chips" class="chips"></div>
+    <div id="panel"></div>
+  </section>
+
+  <!-- RIGHT: me -->
+  <section id="right">
+    <div class="viewtabs" id="viewTabs" role="tablist">
+      <button type="button" data-view="preview" role="tab" title="Instant, free: your selected items laid out together">Quick preview</button>
+      <button type="button" data-view="photo" role="tab" title="A generated photo of you wearing the outfit (Dress me)">Photo</button>
+    </div>
+    <div class="stage" id="stage" title="Drop or paste (⌘V) a photo of yourself here to replace your photo">
+      <div id="board" class="board" hidden></div>
+      <img id="result" alt="" hidden>
+      <div id="placeholder" class="placeholder">
+        <p id="phText"><strong>Pick items on the left</strong> to see them together.</p>
+        <p id="noMe">First, add a full-body photo of yourself: drop it here, press ⌘V while hovering here, or use "My photo".</p>
+      </div>
+      <div id="busy" class="busy" hidden><div class="spin"></div><span>Generating…</span></div>
+    </div>
+    <div id="current" class="current"></div>
+    <div class="actions">
+      <button id="dress" class="primary">Dress me</button>
+      <button id="saveOutfit" class="ghost">Save outfit</button>
+      <button id="clearSel" class="ghost">Clear</button>
+      <label class="ghost btn">My photo<input id="meFile" type="file" accept="image/*" hidden></label>
+      <button type="button" id="pasteMe" class="ghost" title="Use the image on your clipboard as your photo">Paste photo</button>
+      <button type="button" id="faceBtn" class="ghost" title="Choose the part of your photo shown as the head in Quick preview">Set face</button>
+    </div>
+    <div id="tryMsg" class="msg" hidden></div>
+  </section>
+</main>
+
+<dialog id="editor"></dialog>
+<dialog id="settings"></dialog>
+<dialog id="logs"></dialog>
+<dialog id="faceDlg"></dialog>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
